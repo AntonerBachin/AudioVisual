@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+@font-face {
+    font-family: 'HarmonyOS Sans SC';
+    src: url('../fonts/HarmonyOS_SansSC_Medium.ttf') format('truetype');
+}
 
 :root {
     --primary-bg: #1e1e2f;
@@ -8,7 +11,7 @@
     --highlight-color: #ff6768;
     --text-color: #dcdce4;
     --text-secondary-color: #a0a0b8;
-    --font-family: 'Poppins', sans-serif;
+    --font-family: 'HarmonyOS Sans SC', sans-serif;
     --border-radius: 8px;
 }
 
@@ -22,8 +25,10 @@ body, html {
     width: 100%;
     height: 100%;
     font-family: var(--font-family);
+    font-size: 16px;
     background-color: transparent;
     color: var(--text-color);
+    overflow: hidden; /* Prevent body scrollbars */
 }
 
 .container {
@@ -40,7 +45,6 @@ body, html {
     display: flex;
     flex-direction: column;
     -webkit-app-region: drag; /* Make sidebar draggable */
-    overflow: visible;
 }
 
 .logo {
@@ -62,13 +66,16 @@ body, html {
 .control-group label {
     display: block;
     margin-bottom: 10px;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 400;
     color: var(--text-secondary-color);
 }
 
 .controls-wrapper {
     -webkit-app-region: no-drag; /* Make the entire controls area non-draggable */
+}
+.no-drag {
+    -webkit-app-region: no-drag;
 }
 
 /* --- Custom Select Styling --- */
@@ -101,6 +108,7 @@ select:focus {
     border: none;
     color: #fff;
     font-weight: 600;
+    font-size: 15px;
     font-family: var(--font-family);
     cursor: pointer;
     border-radius: var(--border-radius);
@@ -112,17 +120,8 @@ select:focus {
     box-shadow: 0 0 15px rgba(255, 103, 104, 0.4);
 }
 
-.footer {
-    text-align: center;
-    font-size: 12px;
-    color: var(--text-secondary-color);
-    margin-top: 25px;
-    font-weight: 300;
-    -webkit-app-region: no-drag; /* Make footer non-draggable */
-}
-
 .usage-tips {
-    margin-top: auto;
+    margin-top: 25px;
     padding: 15px;
     background-color: var(--accent-color);
     border-radius: var(--border-radius);
@@ -143,7 +142,7 @@ select:focus {
 }
 
 .usage-tips li {
-   font-size: 13px;
+   font-size: 14px;
    color: var(--text-secondary-color);
    margin-bottom: 12px;
    line-height: 1.6;
@@ -163,6 +162,26 @@ select:focus {
 .usage-tips li strong {
    color: var(--text-color);
    font-weight: 600;
+}
+
+.footer {
+    text-align: center;
+    margin-top: auto; /* Push to the bottom */
+    padding-top: 20px; /* Add some space above */
+    -webkit-app-region: no-drag; /* Make footer non-draggable */
+}
+
+.footer a {
+    font-size: 14px;
+    color: var(--text-secondary-color);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.2s ease-in-out;
+}
+
+.footer a:hover {
+    color: var(--highlight-color);
+    text-decoration: underline;
 }
 
 .main-content {
@@ -405,4 +424,45 @@ select:focus {
     top: 2px;
     color: var(--highlight-color);
     font-weight: bold;
+}
+
+/* --- Loading Overlay --- */
+#loading-overlay {
+    position: fixed;
+    top: 56px; /* Align with top-bar height */
+    left: 250px; /* Align with sidebar width */
+    right: 0;
+    bottom: 0;
+    background-color: rgba(30, 30, 47, 0.85); /* Use primary-bg with alpha */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.2s ease-in-out;
+}
+
+#loading-overlay.hidden {
+    display: none;
+}
+
+.spinner {
+    border: 4px solid var(--accent-color);
+    border-top: 4px solid var(--highlight-color);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+
+/* --- View Transition Customization --- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
